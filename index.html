@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legendary Takoyaki atbp. by Joefe'sjoy</title>
+    <link rel="icon" href="./images/logo.png" type="image/png">
+    
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fefefe;
+            color: #333;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-50 bg-white shadow-lg">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#hero" class="text-3xl font-extrabold text-[#d9534f] tracking-tight flex items-center">
+                <img src="./images/logo.jpg" alt="Tako Heaven Logo" class="h-8 w-8 mr-2 hidden sm:inline-block" onerror="this.onerror=null;this.style.display='none';"> 
+                Legendary Takoyaki atbp. by Joefe'sjoy
+            </a>
+            <nav class="hidden md:flex space-x-6 text-lg font-medium">
+                <a href="#menu" class="text-gray-600 hover:text-[#e8a342] transition duration-300">Menu</a>
+                <a href="#contact" class="text-gray-600 hover:text-[#e8a342] transition duration-300">Contact</a>
+                <button id="view-cart-btn-desktop" class="bg-[#d9534f] text-white px-4 py-1 rounded-full shadow-md hover:bg-[#c9302c] transition duration-300">
+                    Cart (<span id="cart-count-desktop">0</span>)
+                </button>
+            </nav>
+            <button id="view-cart-btn-mobile" class="md:hidden bg-[#d9534f] text-white px-3 py-2 rounded-full shadow-md hover:bg-[#c9302c] transition duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 inline-block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+                <span id="cart-count-mobile">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero section -->
+    <section id="hero" class="relative h-[85vh] bg-[url('images/bkg.jpg')] bg-cover bg-center bg-no-repeat">
+        <div class="absolute inset-0 bg-black/30"></div>
+    </section>
+
+    <!-- Content -->
+    <section class="relative z-10 py-16 bg-black">
+        <div class="container mx-auto px-4 text-center">
+            <div class="bg-red-600 text-white px-10 py-10 rounded-2xl max-w-6xl mx-auto shadow-2xl">
+                <h1 class="text-3xl md:text-4xl lg:text-5xl font-extrabold mb-4">
+                    The <span class="font-bold">Authentic Taste</span> Legendary Takoyaki atbp. by Joefe'sjoy
+                </h1>
+                <p class="text-xl md:text-2xl">
+                    Perfectly seasoned, and irresistibly spherical. Healthy but not Costly. Get your Takoyaki fix today!
+                </p>
+            </div>
+            <a href="#menu" class="mt-6 inline-block bg-[#e8a342] text-white text-xl font-bold px-10 py-4 rounded-full shadow-lg hover:bg-[#d9534f] transition duration-300 transform hover:scale-105">
+                View Our Delicious Menu
+            </a>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-16 md:py-24 bg-cover bg-center relative" style="background-image: url('images/img2.jpg');">
+        <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <h2 class="text-4xl md:text-5xl font-bold text-center text-white mb-12">Our Takoyaki Menu</h2>
+            <div id="product-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+        </div>
+    </section>
+
+    <!-- Contact Section / Footer -->
+    <footer id="contact" class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 border-b border-gray-700 pb-8 mb-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 text-[#e8a342]">Legendary Takoyaki atbp. by Joefe'sjoy</h3>
+                    <p class="text-gray-400">Serving the best authentic Takoyaki since 2023.</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4 text-[#e8a342]">Get in Touch</h3>
+                    <p class="text-gray-400">Email: joefesjoycorp@gmail.com</p>
+                    <p class="text-gray-400">Phone: (555) 123-4567</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4 text-[#e8a342]">Visit Us</h3>
+                    <p class="text-gray-400">T.Calo Extension , Butuan City, Philippines</p>
+                    <p class="text-gray-400">Open Daily: 11:00 AM - 9:00 PM</p>
+                </div>
+            </div>
+            <div class="text-center text-gray-500 text-sm">
+                &copy; Legendary Takoyaki atbp. by Joefe'sjoy. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal/Sidebar -->
+    <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-50 z-[99] hidden">
+        <div class="fixed right-0 top-0 h-full w-full max-w-md bg-white p-6 shadow-2xl overflow-y-auto transform translate-x-full transition-transform duration-300 ease-in-out">
+            <div class="flex justify-between items-center pb-4 border-b">
+                <h2 class="text-2xl font-bold text-gray-800">Your Order</h2>
+                <button id="close-cart-btn" class="text-gray-500 hover:text-gray-800">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div id="cart-items-container" class="py-4 space-y-4 min-h-[150px]">
+                <p id="empty-cart-message" class="text-gray-500 text-center pt-10">Your cart is empty. Add some Takoyaki!</p>
+            </div>
+            <div id="cart-summary" class="pt-4 border-t space-y-4">
+                <div class="flex justify-between text-xl font-bold">
+                    <span>Total:</span>
+                    <span id="cart-total">₱0.00</span>
+                </div>
+                <button class="w-full bg-[#d9534f] text-white font-semibold py-3 rounded-xl shadow-lg hover:bg-[#c9302c] transition duration-300" onclick="handleCheckout()">
+                    Proceed to Checkout (Simulated)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const products = [
+            { id: 1, name: "Classic Veggies", description: "The original! Diced octopus, green onion, and tempura scraps.", price: 30, image: "./images/img2.jpg" },
+            { id: 2, name: "CheeseBomb", description: "A savory twist with melted cheddar and crispy bacon bits.", price: 75, image: "./images/img66.jpg" },
+            { id: 3, name: "Spicy Volcano", description: "Topped with lava sauce and chili flakes for a fiery kick.", price: 59, image: "./images/img5.jpg" },
+            { id: 4, name: "Takoyake with Octopus-bits", description: "Diced octopus bits.", price: 150, image: "./images/img6.jpg" },
+            { id: 5, name: "Spicy Cheese", description: "A savory twist with melted cheddar and spiciness.", price: 80, image: "./images/img3.jpg" },
+            { id: 6, name: "Mega Set (18 Pcs)", description: "A mix of our top three flavors (Classic, Cheese, Spicy).", price: 200, image: "./images/img44.jpg" },
+        ];
+        
+        let cart = [];
+
+        const productList = document.getElementById('product-list');
+        const cartModal = document.getElementById('cart-modal');
+        const cartItemsContainer = document.getElementById('cart-items-container');
+        const cartTotalDisplay = document.getElementById('cart-total');
+        const emptyCartMessage = document.getElementById('empty-cart-message');
+        const cartCountDisplays = [
+            document.getElementById('cart-count-desktop'),
+            document.getElementById('cart-count-mobile')
+        ];
+
+        const formatCurrency = (amount) => `₱${amount.toFixed(2)}`;
+
+        const renderProducts = () => {
+            productList.innerHTML = products.map(product => `
+                <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 transform hover:-translate-y-1 border border-gray-200">
+                    <img src="${product.image}" alt="${product.name}" onerror="this.onerror=null;this.src='https://placehold.co/400x300/ffedd5/9a3412?text=Image+Not+Found';" class="rounded-lg mb-4 w-full h-48 object-cover">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">${product.name}</h3>
+                    <p class="text-gray-600 mb-4 h-12">${product.description}</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-3xl font-extrabold text-[#d9534f]">${formatCurrency(product.price)}</span>
+                        <button onclick="addToCart(${product.id})" class="bg-[#e8a342] text-white font-semibold px-4 py-2 rounded-full shadow-md hover:bg-[#d9534f] transition duration-300">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        };
+
+        const renderCart = () => {
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '';
+                emptyCartMessage.classList.remove('hidden');
+                cartTotalDisplay.textContent = formatCurrency(0);
+                cartCountDisplays.forEach(el => el.textContent = 0);
+                return;
+            }
+
+            emptyCartMessage.classList.add('hidden');
+            let total = 0;
+            
+            const cartHtml = cart.map(item => {
+                total += item.price * item.quantity;
+                return `
+                    <div class="flex justify-between items-center border-b pb-2">
+                        <div class="flex-grow">
+                            <p class="font-semibold text-lg">${item.name}</p>
+                            <p class="text-sm text-gray-500">${formatCurrency(item.price)} x ${item.quantity}</p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button onclick="changeQuantity(${item.id}, -1)" class="text-gray-600 hover:text-[#d9534f] transition duration-200 p-1 border rounded">-</button>
+                            <span class="font-medium w-4 text-center">${item.quantity}</span>
+                            <button onclick="changeQuantity(${item.id}, 1)" class="text-gray-600 hover:text-[#d9534f] transition duration-200 p-1 border rounded">+</button>
+                            <button onclick="removeFromCart(${item.id})" class="text-red-500 hover:text-red-700 ml-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            cartItemsContainer.innerHTML = cartHtml;
+            cartTotalDisplay.textContent = formatCurrency(total);
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCountDisplays.forEach(el => el.textContent = totalItems);
+        };
+
+        const addToCart = (productId) => {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+
+            renderCart();
+        };
+
+        const changeQuantity = (productId, delta) => {
+            const itemIndex = cart.findIndex(item => item.id === productId);
+
+            if (itemIndex > -1) {
+                cart[itemIndex].quantity += delta;
+                if (cart[itemIndex].quantity <= 0) {
+                    cart.splice(itemIndex, 1);
+                }
+            }
+            renderCart();
+        };
+
+        const removeFromCart = (productId) => {
+            cart = cart.filter(item => item.id !== productId);
+            renderCart();
+        };
+
+        const handleCheckout = () => {
+            if (cart.length === 0) {
+                alertBox('Cart is Empty', 'Please add some Takoyaki to your order before checking out.', 'bg-yellow-100 border-yellow-500 text-yellow-700');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0).toFixed(2);
+            alertBox('Order Sent!', `Your order for ${cart.reduce((sum, item) => sum + item.quantity, 0)} items totaling ₱${total} has been simulated.`, 'bg-green-100 border-green-500 text-green-700');
+            
+            cart = [];
+            renderCart();
+            hideCartModal();
+        };
+
+        const showCartModal = () => {
+            cartModal.classList.remove('hidden');
+            setTimeout(() => {
+                cartModal.querySelector('.fixed.right-0').classList.remove('translate-x-full');
+            }, 10);
+        };
+
+        const hideCartModal = () => {
+            cartModal.querySelector('.fixed.right-0').classList.add('translate-x-full');
+            setTimeout(() => {
+                cartModal.classList.add('hidden');
+            }, 300);
+        };
+
+        const alertBox = (title, message, classes) => {
+            let existingAlert = document.getElementById('custom-alert');
+            if (existingAlert) existingAlert.remove();
+
+            const alertHtml = `
+                <div id="custom-alert" class="fixed top-5 left-1/2 -translate-x-1/2 z-[100] p-4 rounded-xl border-l-4 shadow-xl ${classes} transition-all duration-300 transform scale-0" role="alert">
+                    <p class="font-bold">${title}</p>
+                    <p class="text-sm">${message}</p>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', alertHtml);
+            
+            const newAlert = document.getElementById('custom-alert');
+            setTimeout(() => {
+                newAlert.classList.remove('scale-0');
+                newAlert.classList.add('scale-100');
+            }, 10);
+
+            setTimeout(() => {
+                newAlert.classList.remove('scale-100');
+                newAlert.classList.add('scale-0');
+                setTimeout(() => {
+                    newAlert.remove();
+                }, 300);
+            }, 4000);
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            renderCart();
+
+            document.getElementById('view-cart-btn-desktop').addEventListener('click', showCartModal);
+            document.getElementById('view-cart-btn-mobile').addEventListener('click', showCartModal);
+            document.getElementById('close-cart-btn').addEventListener('click', hideCartModal);
+            
+            cartModal.addEventListener('click', (e) => {
+                if (e.target === cartModal) {
+                    hideCartModal();
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
